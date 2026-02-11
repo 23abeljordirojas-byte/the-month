@@ -7,6 +7,8 @@ import Purchase from './components/Purchase';
 import CustomCursor from './components/CustomCursor';
 import Footer from './components/Footer';
 import VirtualLounge from './components/VirtualLounge';
+import PrizeSection from './components/PrizeSection';
+import HowItWorks from './components/HowItWorks';
 
 const VALID_KEYS = [
   "TM-01A7-XK29", "TM-02B4-LQ83", "TM-03C9-ZT17", "TM-04D2-PL64", "TM-05E8-KM91", 
@@ -61,7 +63,7 @@ const App: React.FC = () => {
   const usedKeys = Object.keys(participants);
   const remaining = Math.max(0, 40 - usedKeys.length);
 
-  // Strict check for lounge access
+  // Strict check for lounge access: must have a key AND that key must be registered
   const isAuthorized = currentUserKey && participants[currentUserKey];
 
   return (
@@ -70,12 +72,20 @@ const App: React.FC = () => {
       
       <AnimatePresence mode="wait">
         {isLoaded && view === 'hero' && (
-          <Hero 
-            key="hero"
-            remaining={remaining} 
-            onNavigate={setView} 
-          />
+          <motion.div 
+            key="landing-page"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="flex flex-col items-center"
+          >
+            <Hero remaining={remaining} onNavigate={setView} />
+            <PrizeSection />
+            <HowItWorks />
+            <Footer />
+          </motion.div>
         )}
+
         {view === 'enter' && (
           <EnterCode 
             key="enter"
@@ -90,6 +100,7 @@ const App: React.FC = () => {
             onBack={() => setView('hero')} 
           />
         )}
+
         {view === 'purchase' && (
           <Purchase 
             key="purchase"
@@ -99,6 +110,7 @@ const App: React.FC = () => {
             onRegister={claimKey}
           />
         )}
+
         {view === 'lounge' && (
           isAuthorized ? (
             <VirtualLounge 
@@ -108,15 +120,19 @@ const App: React.FC = () => {
               onExit={logout}
             />
           ) : (
-            <div key="unauthorized" className="fixed inset-0 flex items-center justify-center bg-black z-[200]">
-                <p className="text-[10px] tracking-[1em] text-white/20 uppercase">Access Unauthorized. Return to Gateway.</p>
-                <button onClick={() => setView('hero')} className="absolute bottom-24 text-[8px] tracking-[0.5em] text-white/40 hover:text-white uppercase">Return</button>
+            <div key="unauthorized" className="fixed inset-0 flex flex-col items-center justify-center bg-black z-[200] text-center p-6">
+                <p className="text-[10px] tracking-[1em] text-white/20 uppercase mb-8">Access Unauthorized.</p>
+                <p className="font-serif text-xl italic text-white/40 mb-12">Only verified keyholders may enter the Sanctum.</p>
+                <button 
+                  onClick={() => setView('hero')} 
+                  className="px-12 py-4 border border-white/10 text-[8px] tracking-[0.5em] text-white/40 hover:text-white uppercase transition-all duration-700"
+                >
+                  Return to Gateway
+                </button>
             </div>
           )
         )}
       </AnimatePresence>
-
-      {(view === 'hero' || view === 'purchase') && <Footer />}
 
       <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.03]">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-radial from-white to-transparent blur-[160px]" />
