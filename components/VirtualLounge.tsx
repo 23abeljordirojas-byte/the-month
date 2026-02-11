@@ -35,12 +35,11 @@ const VirtualLounge: React.FC<VirtualLoungeProps> = ({ userName, allParticipants
       exit={{ opacity: 0 }}
       className="fixed inset-0 bg-[#020202] z-[100] flex flex-col cursor-auto overflow-hidden font-inter"
     >
-      {/* Background Ambience Layer: Simulating a deep, dark British pub/club scene */}
+      {/* Background Ambience Layer */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90" />
         <div className="absolute inset-0 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
         
-        {/* Atmospheric lights */}
         <motion.div 
             animate={{ opacity: [0.1, 0.2, 0.1], scale: [1, 1.1, 1] }}
             transition={{ duration: 10, repeat: Infinity }}
@@ -79,13 +78,11 @@ const VirtualLounge: React.FC<VirtualLoungeProps> = ({ userName, allParticipants
         </button>
       </div>
 
-      {/* First-Person Navigation Container */}
       <div 
         ref={containerRef}
         onScroll={handleScroll}
         className="relative flex-1 flex overflow-x-auto snap-x snap-mandatory scrollbar-none scroll-smooth z-10"
       >
-        {/* SECTION 1: THE ENTRANCE (Atmospheric Arrival) */}
         <div className="min-w-full h-full snap-start flex flex-col items-center justify-center relative p-24 overflow-hidden">
             <div className="absolute inset-0 bg-black/40 z-0" />
             <motion.div 
@@ -99,29 +96,15 @@ const VirtualLounge: React.FC<VirtualLoungeProps> = ({ userName, allParticipants
                 </div>
                 <div className="w-12 h-px bg-yellow-600/30 mx-auto" />
                 <p className="text-[11px] tracking-[0.4em] text-white/30 leading-loose uppercase max-w-md mx-auto">
-                    A private space for the forty.<br/>Immerse yourself in the club's amenities.<br/>Challenge the regulars.
+                    A private space for the forty.<br/>All participants receive a guaranteed reward.<br/>One epic reveal awaits.
                 </p>
                 <div className="pt-12 animate-bounce">
-                    <p className="text-[8px] tracking-[0.8em] text-yellow-600/40 uppercase font-light">Scroll to walk through</p>
+                    <p className="text-[8px] tracking-[0.8em] text-yellow-600/40 uppercase font-light">Explore the amenities</p>
                 </div>
             </motion.div>
-            
-            {/* Visual bot shadows/presences */}
-            <div className="absolute bottom-24 right-24 opacity-10">
-                <p className="text-[6px] tracking-[0.5em] text-white uppercase mb-2">In Attendance</p>
-                <div className="flex gap-4">
-                    <div className="w-px h-8 bg-white/40" />
-                    <div className="w-px h-12 bg-white/40" />
-                    <div className="w-px h-10 bg-white/40" />
-                </div>
-            </div>
         </div>
 
-        {/* SECTION 2: BILLIARD PARLOUR */}
         <div className="min-w-full h-full snap-start flex items-center justify-center p-24 relative">
-             <div className="absolute top-1/2 left-0 w-32 h-[1px] bg-white/5" />
-             <div className="absolute top-1/2 right-0 w-32 h-[1px] bg-white/5" />
-             
              <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -132,13 +115,7 @@ const VirtualLounge: React.FC<VirtualLoungeProps> = ({ userName, allParticipants
              </motion.div>
         </div>
 
-        {/* SECTION 3: DART ROOM */}
         <div className="min-w-full h-full snap-start flex items-center justify-center p-24 relative">
-            <div className="absolute bottom-12 right-24 text-right">
-                <p className="text-[8px] tracking-[0.4em] text-white/20 uppercase">Dart Pro X 2000</p>
-                <p className="text-[6px] tracking-[0.4em] text-white/5 uppercase mt-1 italic">Made in Sheffield</p>
-            </div>
-            
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -149,26 +126,24 @@ const VirtualLounge: React.FC<VirtualLoungeProps> = ({ userName, allParticipants
              </motion.div>
         </div>
 
-        {/* SECTION 4: TERMINAL */}
         <div className="min-w-full h-full snap-start flex items-center justify-center px-24">
              <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-32 items-center">
                 <div className="space-y-16">
                     <div className="space-y-6">
                         <p className="text-[9px] tracking-[0.8em] text-yellow-600/40 uppercase font-light">The Selection Algorithm</p>
-                        <h3 className="font-serif text-5xl md:text-7xl text-white/90 font-light italic">The Final Turn</h3>
+                        <h3 className="font-serif text-5xl md:text-7xl text-white/90 font-light italic">Selection</h3>
                     </div>
                     
+                    <div className="space-y-6 text-[11px] tracking-[0.3em] text-white/30 uppercase leading-relaxed">
+                        <p>One winner + Two companions: <span className="text-white/60">Epic Digital Experience</span></p>
+                        <p>One winner: <span className="text-white/60">60€ Valuation Prize</span></p>
+                        <p>All participants: <span className="text-white/60">Guaranteed Digital Artifact</span></p>
+                    </div>
+
                     <div className="p-12 border border-white/5 bg-zinc-950/40 backdrop-blur-3xl relative overflow-hidden group">
-                        <div className="absolute top-0 right-0 p-4">
-                            <div className="w-2 h-2 rounded-full bg-yellow-600/20 animate-pulse" />
-                        </div>
                         <p className="text-[8px] tracking-[0.6em] text-white/20 uppercase mb-6">Registered Member</p>
                         <p className="text-3xl tracking-[0.3em] font-light text-white uppercase font-serif italic mb-8">{userName}</p>
-                        <div className="h-px w-full bg-white/5 mb-8" />
-                        <div className="flex justify-between items-center">
-                            <p className="text-[7px] tracking-[0.4em] text-white/10 uppercase">Identity Hash Verified</p>
-                            <p className="text-[7px] tracking-[0.4em] text-yellow-600/40 uppercase">Cycle 042</p>
-                        </div>
+                        <div className="h-px w-full bg-white/5" />
                     </div>
                 </div>
 
@@ -190,7 +165,7 @@ const VirtualLounge: React.FC<VirtualLoungeProps> = ({ userName, allParticipants
                                         {p}
                                     </motion.div>
                                 ))}
-                                <div className="text-[10px] tracking-[0.3em] text-white/10 uppercase italic font-light">...and 35 others</div>
+                                <div className="text-[10px] tracking-[0.3em] text-white/10 uppercase italic font-light">...pool active</div>
                             </div>
                         </div>
 
@@ -199,7 +174,6 @@ const VirtualLounge: React.FC<VirtualLoungeProps> = ({ userName, allParticipants
                                 <p className="text-[7px] tracking-[0.5em] text-white/20 uppercase">Capacity</p>
                                 <p className="text-lg font-serif italic text-white/60">{allParticipants.length} / 40</p>
                             </div>
-                            <p className="text-[8px] tracking-[0.6em] text-yellow-600/40 uppercase text-center py-4 bg-yellow-600/[0.03]">Randomization Engine Active</p>
                         </div>
                     </div>
                 </div>
@@ -207,7 +181,6 @@ const VirtualLounge: React.FC<VirtualLoungeProps> = ({ userName, allParticipants
         </div>
       </div>
 
-      {/* Persistent Navigation Dots */}
       <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-12 z-[110]">
         {sections.map((_, i) => (
           <button 

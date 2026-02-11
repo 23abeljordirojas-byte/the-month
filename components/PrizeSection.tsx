@@ -12,8 +12,8 @@ const PrizeSection: React.FC = () => {
         transition={{ duration: 2, ease: [0.19, 1, 0.22, 1] }}
         className="mb-32"
       >
-        <h2 className="font-serif text-6xl md:text-8xl font-light mb-8 tracking-tight">The Unknown Prize</h2>
-        <p className="text-white/10 text-[11px] uppercase tracking-[1em] font-medium">Curated Artifact 043</p>
+        <h2 className="font-serif text-6xl md:text-8xl font-light mb-8 tracking-tight">The Epic Reward</h2>
+        <p className="text-white/10 text-[11px] uppercase tracking-[1em] font-medium">Digital Cycle 043 — March 1st</p>
       </motion.div>
 
       <motion.div
@@ -44,14 +44,21 @@ const PrizeSection: React.FC = () => {
           <div className="absolute inset-0 opacity-[0.02] mix-blend-screen pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat" />
         </div>
 
-        <div className="relative z-10 flex flex-col items-center">
+        <div className="relative z-10 flex flex-col items-center px-6">
           <motion.div 
             animate={{ opacity: [0.1, 0.4, 0.1], height: [60, 100, 60] }}
             transition={{ duration: 5, repeat: Infinity }}
             className="w-[1px] bg-white/40 mb-16" 
           />
-          <p className="font-serif text-3xl md:text-5xl italic text-white/30 mb-8 font-light tracking-tight italic">“Something you cannot buy.”</p>
-          <p className="text-[11px] uppercase tracking-[1.2em] text-white/10 font-medium">Draw Occurs: March 1st.</p>
+          <div className="space-y-6">
+            <p className="font-serif text-3xl md:text-5xl italic text-white/40 font-light tracking-tight">“One entity. Two companions. Absolute digital immersion.”</p>
+            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-[10px] uppercase tracking-[0.8em] text-white/20">
+              <span>All members rewarded</span>
+              <span className="hidden md:block">•</span>
+              <span className="text-yellow-600/60">One 60€ Valuation</span>
+            </div>
+          </div>
+          <p className="text-[11px] uppercase tracking-[1.2em] text-white/10 font-medium mt-16">Selection: March 1st 00:00:00</p>
         </div>
         
         <div className="absolute inset-0 shadow-[inset_0_0_200px_rgba(255,255,255,0.02)] pointer-events-none" />
